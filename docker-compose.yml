@@ -1,0 +1,88 @@
+services:
+  # -------- Subnet A Peers --------
+  peera1:
+    build: .
+    image: p2p-peera1
+    container_name: p2p-peerA1
+    command: ["java", "-cp", "/app/out:/app/lib/*", "HeadlessMain", "50000", "50010", "/videos"]
+    networks:
+      subnetA:
+        ipv4_address: 172.20.0.10
+    volumes:
+      - ./videos-peerA1:/videos
+    ports:
+      - "50000:50000/udp"
+      - "50010:50010"
+
+  peera2:
+    build: .
+    image: p2p-peera2
+    container_name: p2p-peerA2
+    command: ["java", "-cp", "/app/out:/app/lib/*", "HeadlessMain", "50001", "50011", "/videos"]
+    networks:
+      subnetA:
+        ipv4_address: 172.20.0.11
+    volumes:
+      - ./videos-peerA2:/videos
+    ports:
+      - "50001:50001/udp"
+      - "50011:50011"
+
+  # -------- Subnet B Peers --------
+  peerb1:
+    build: .
+    image: p2p-peerb1
+    container_name: p2p-peerB1
+    command: ["java", "-cp", "/app/out:/app/lib/*", "HeadlessMain", "51000", "50020", "/videos"]
+    networks:
+      subnetB:
+        ipv4_address: 172.21.0.10
+    volumes:
+      - ./videos-peerB1:/videos
+    ports:
+      - "51000:51000/udp"
+      - "50020:50020"
+
+  peerb2:
+    build: .
+    image: p2p-peerb2
+    container_name: p2p-peerB2
+    command: ["java", "-cp", "/app/out:/app/lib/*", "HeadlessMain", "51001", "50021", "/videos"]
+    networks:
+      subnetB:
+        ipv4_address: 172.21.0.11
+    volumes:
+      - ./videos-peerB2:/videos
+    ports:
+      - "51001:51001/udp"
+      - "50021:50021"
+
+  # -------- Bridge Peer (opsiyonel) --------
+  bridgepeer:
+    build: .
+    image: p2p-bridge
+    container_name: p2p-bridge
+    command: ["java", "-cp", "/app/out:/app/lib/*", "HeadlessMain", "52000", "50030", "/videos"]
+    networks:
+      subnetA:
+        ipv4_address: 172.20.0.20
+      subnetB:
+        ipv4_address: 172.21.0.20
+    volumes:
+      - ./videos-bridge:/videos
+    ports:
+      - "52000:52000/udp"
+      - "50030:50030"
+
+networks:
+  subnetA:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/24
+
+  subnetB:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.21.0.0/24

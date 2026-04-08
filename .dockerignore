@@ -1,0 +1,24 @@
+# Ignore compiled classes
+out/
+src/*.class
+*.class
+
+# Ignore IDE files
+.idea/
+*.iml
+.vscode/
+
+# Ignore test files and documentation
+*.md
+*.bat
+TESTING_GUIDE.md
+VERIFICATION_CHECKLIST.md
+PORT_CONFLICT_SOLUTIONS.md
+
+# Ignore video files (they're mounted as volumes)
+videos-*/
+
+# Ignore temporary files
+*.tmp
+*.log
+
